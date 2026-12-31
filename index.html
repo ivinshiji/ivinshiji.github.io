@@ -4,238 +4,283 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ivin Shiji portfolio</title>
-<meta name="claude:search" content="A one-page portfolio website for an AI and machine learning engineer looking for internships. The hero has an interactive pipeline walkthrough: pick a question and watch a corrective RAG system route, retrieve, grade and check its answer step by step. Projects can be filtered by area, and clicking a skill highlights the projects that prove it. Clean black and white layout with a warm orange accent and a dark mode, like a recruiter-friendly developer portfolio or resume site.">
+<meta name="claude:search" content="A one-page portfolio website for an AI and machine learning engineer looking for internships. Its centrepiece is a working mini RAG search engine that runs in the browser: type a question and watch BM25 and vector retrieval rank passages, fuse them with reciprocal rank fusion, grade relevance, rewrite weak queries and return a cited answer, or paste your own text to search it. Visitors can also pick a role to highlight matching skills and projects. Deep forest green and pale sage layout with olive accents and IBM Plex type, like an engineer's portfolio or resume site.">
 <meta name="description" content="Ivin Shiji: AI/ML engineer building multi-agent and RAG systems. Open to paid AI/ML internships, remote or Bengaluru.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b0b0c);--bg2:light-dark(#f6f5f3,#131314);--ink:light-dark(#0d0d0e,#f4f3f1);--mute:light-dark(#5d5b58,#a6a39e);
---line:light-dark(#e7e4df,#272625);--acc:light-dark(#e2461a,#ff7a4d);--accbg:light-dark(#fff1ea,#24150f);--card:light-dark(#ffffff,#161616);--ok:light-dark(#0b8a5a,#4fd39b);--term:#111111}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#eef1ea;--paper:#ffffff;--ink:#16221b;--mute:#566158;--dim:#7d877f;--line:#d6dccf;--forest:#1d3328;--forest2:#264233;--moss:#4c7a3d;--olive:#b9cf72;--sand:#e3dccb;--hi:#f3f7e6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 a{color:inherit}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
-button{font:inherit;cursor:pointer}
-.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--moss);outline-offset:3px;border-radius:8px}
+.band{padding-block:clamp(52px,7.5vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1200px;margin:0 auto}
-.alt{background:var(--bg2)}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em}
-h2{font-size:clamp(30px,4vw,44px);line-height:1.08}
-h3{font-size:19px;line-height:1.25}
+h1,h2,h3{margin:0;font-family:"Familjen Grotesk","IBM Plex Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,50px);line-height:1.04}
+h3{font-size:19px;line-height:1.25;font-weight:600}
 p{margin:0 0 14px}
-.kick{color:var(--acc);font-weight:600;font-size:15px;margin-bottom:10px;display:block}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 32px;margin-bottom:clamp(24px,3.5vw,40px)}
-.head p{color:var(--mute);max-width:48ch;margin:8px 0 0}
-.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--moss);margin-bottom:12px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(26px,3.5vw,40px)}
+.head p{color:var(--mute);max-width:52ch;margin:12px 0 0}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
-.brand{font-weight:700;text-decoration:none;margin-right:auto;white-space:nowrap}
-.brand span{color:var(--acc)}
-nav .scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav .scroll a{flex:none;color:var(--mute);text-decoration:none;padding:10px 12px;font-size:15px;border-radius:8px}
-nav .scroll a:hover{color:var(--ink);background:var(--bg2)}
-.hire{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
-.hire:hover{background:var(--acc);color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--forest);color:#e9efe4;border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.logo{font-family:"Familjen Grotesk",sans-serif;font-weight:700;font-size:18px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo span{color:var(--olive)}
+nav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;color:#b9c6b9;text-decoration:none;padding:10px 12px;font-size:15px;border-radius:8px}
+nav .links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.cta{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:var(--olive);color:var(--forest);text-decoration:none;font-weight:600;font-size:15px}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,5vw,64px);align-items:center}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mute);margin-bottom:22px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent);flex:none}
-.hero h1{font-size:clamp(44px,6.2vw,76px);line-height:1.02}
-.hero .role{font-size:clamp(20px,2vw,24px);font-weight:500;margin:14px 0 16px}
-.hero .role b{color:var(--acc);font-weight:600}
-.hero .sub{color:var(--mute);max-width:50ch;margin-bottom:28px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px;border:1px solid var(--line);background:var(--card)}
-.btn.p{background:var(--acc);color:#fff;border-color:var(--acc)}
-.btn:hover{border-color:var(--ink)}
-.soon{font-size:14px;color:var(--mute)}
+.hero{background:var(--forest);color:#eef3ea}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:end}
+.open{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;color:#c4d1c3;margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--olive);flex:none}
+.hero h1{font-size:clamp(54px,8.4vw,112px);line-height:.94;letter-spacing:-.035em}
+.hero .role{font-size:clamp(19px,2vw,24px);color:var(--olive);font-weight:500;margin:18px 0 0;max-width:30ch;line-height:1.35}
+.hire{background:var(--forest2);border-radius:18px;padding:18px}
+.hire small{display:block;color:#b9c6b9;font-size:14px;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#e3eadf;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:var(--forest);font-weight:600}
+.pitch{margin:14px 0 16px;color:#eef3ea;min-height:3.2em}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid rgba(255,255,255,.25);color:#eef3ea}
+.btn:hover{border-color:var(--olive)}
+.btn.p{background:#eef3ea;color:var(--forest);border-color:#eef3ea}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:clamp(40px,6vw,72px);padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.facts b{display:block;font-family:"Familjen Grotesk",sans-serif;font-size:clamp(30px,3.6vw,44px);line-height:1;color:#fff}
+.facts span{color:#b9c6b9;font-size:14.5px}
 
-/* pipeline sim */
-.sim{background:var(--term);color:#ededed;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);border:1px solid #2a2a2a}
-.sim .top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #262626;font-size:13px;color:#9a9a9a}
-.sim .top i{width:11px;height:11px;border-radius:50%;background:#3a3a3a;flex:none}
-.sim .top i:first-child{background:#ff6a3d}
-.sim .top span{margin-left:8px}
-.qs{display:flex;flex-wrap:wrap;gap:8px;padding:16px 16px 4px}
-.qs button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #333;background:#1a1a1a;color:#d6d6d6;font-size:14px;text-align:left}
-.qs button[aria-pressed=true]{border-color:#ff7a4d;color:#fff;background:#2a1710}
-.nodes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:14px 16px}
-.node{border:1px solid #333;border-radius:10px;padding:10px 6px;text-align:center;font-size:12.5px;line-height:1.25;color:#9a9a9a;background:#161616;transition:.25s}
-.node b{display:block;font-size:13.5px;color:#d6d6d6;font-weight:600;margin-bottom:2px}
-.node.on{border-color:#ff7a4d;background:#2a1710;color:#ffcfbd}
-.node.on b{color:#fff}
-.node.done{border-color:#2f6b52;color:#9fd9bf}
-.node.done b{color:#d8f5e8}
-.log{margin:0 16px;padding:12px 14px;border-radius:12px;background:#0a0a0a;border:1px solid #222;font-size:13px;line-height:1.65;min-height:176px;color:#cfcfcf}
-.log div{white-space:pre-wrap;overflow-wrap:anywhere}
-.log .k{color:#ff9a75}.log .g{color:#6fe0ad}.log .m{color:#8a8a8a}
-.simfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 16px}
-.run{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#ff6a3d;color:#120a06;font-weight:700}
-.run:disabled{opacity:.6;cursor:default}
-.simfoot small{color:#8a8a8a;font-size:13px}
-
-/* glance */
-.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:clamp(36px,5vw,64px)}
-.glance div{background:var(--card);padding:20px}
-.glance small{display:block;color:var(--mute);font-size:14px;margin-bottom:6px}
-.glance b{font-weight:600;font-size:17px;line-height:1.35;display:block}
-.glance span{color:var(--mute);font-size:15px}
-
-/* projects */
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button,.sk button{min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px}
-.filters button[aria-pressed=true],.sk button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:opacity .2s,border-color .2s,box-shadow .2s}
-.card.big{grid-column:1/-1}
-.card.dim{opacity:.32}
-.card.hit{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
-.card[hidden]{display:none}
-.card .tag{font-size:14px;color:var(--acc);font-weight:600}
-.card p{color:var(--mute);margin:0}
-.card .proof{display:flex;flex-wrap:wrap;gap:8px}
-.card .proof span{font-size:14px;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--accbg);color:var(--acc)}
-.stack{display:flex;flex-wrap:wrap;gap:6px}
-.stack span{font-size:13.5px;padding:3px 9px;border-radius:7px;border:1px solid var(--line);color:var(--mute)}
-details{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
-summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px;display:flex;align-items:center;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--mute)}
-details[open] summary::after{content:"–"}
-details ul{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:15.5px}
-details li{margin-bottom:5px}
-.status{font-size:14px;color:var(--mute)}
-.status a{color:var(--acc);font-weight:600;text-decoration:none}
-.also{margin-top:22px;color:var(--mute);font-size:15.5px}
-.also b{color:var(--ink)}
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px}
+.ask{display:flex;gap:8px}
+.ask input{flex:1;min-height:50px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px}
+.ask input:focus{border-color:var(--moss);outline:none}
+.go{min-height:50px;padding:0 20px;border-radius:12px;border:0;background:var(--forest);color:#fff;font-weight:600}
+.tries{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.tries button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:13.5px;color:var(--mute)}
+.tries button:hover{border-color:var(--moss);color:var(--ink)}
+.src{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.src summary{font-weight:600;font-size:15px}
+.src textarea{width:100%;min-height:130px;margin-top:10px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;resize:vertical}
+.srow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.srow button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:14px}
+.srow small{color:var(--dim);font-size:13.5px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.steps span{font-size:13px;font-family:"IBM Plex Mono",monospace;padding:5px 10px;border-radius:8px;background:var(--bg);color:var(--dim);border:1px solid var(--line)}
+.steps span.on{background:var(--hi);color:var(--moss);border-color:#c8d9a4}
+.steps span.warn{background:#fbf1e4;color:#8a5a1c;border-color:#ecd3ad}
+.answer{background:var(--hi);border-radius:14px;padding:16px;margin-bottom:14px}
+.answer small{display:block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--moss);margin-bottom:6px}
+.answer p{margin:0}
+.answer sup{color:var(--moss);font-weight:600}
+.answer.none{background:#fbf1e4}
+.answer.none small{color:#8a5a1c}
+.rank{width:100%;border-collapse:collapse;font-size:14px}
+.rank th{text-align:left;font-weight:600;color:var(--dim);font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)}
+.rank td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.rank td.n{font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap}
+.rank tr.top td{background:#f7faef}
+.rank .t{font-weight:600}
+.rank .x{color:var(--mute);font-size:13.5px;display:block}
+.how{color:var(--dim);font-size:13.5px;margin:12px 0 0}
+.scroll{overflow-x:auto}
 
 /* skills */
-.skwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.sk h3{font-size:15px;color:var(--mute);font-weight:600;margin:18px 0 10px}
-.sk h3:first-child{margin-top:0}
-.sk div{display:flex;flex-wrap:wrap;gap:8px}
-.sk button{font-size:14.5px;min-height:40px}
-.ev{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.ev small{color:var(--mute);font-size:14px}
-.ev h3{font-size:26px;margin:4px 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:14.5px;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff;font-weight:600}
+.skl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.sgrid{display:flex;flex-wrap:wrap;gap:8px}
+.sk{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-size:15px;font-weight:500;transition:opacity .2s,border-color .2s,background .2s}
+.sk i{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--dim);padding:1px 7px;border-radius:6px;background:var(--bg)}
+.sk:hover{border-color:var(--moss)}
+.sk.lit{background:var(--hi);border-color:#b9cf8a}
+.sk.dim{opacity:.38}
+.sk[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.sk[aria-pressed=true] i{background:rgba(255,255,255,.15);color:#e3eadf}
+.sk[hidden]{display:none}
+.ev{position:sticky;top:86px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--moss);border-radius:16px;padding:20px}
+.ev small{color:var(--dim);font-size:13px;font-family:"IBM Plex Mono",monospace}
+.ev h3{font-size:26px;margin:6px 0 10px;font-weight:700}
 .ev ul{margin:0;padding-left:20px;color:var(--mute)}
-.ev li{margin-bottom:6px}
+.ev li{margin-bottom:7px}
 .ev li b{color:var(--ink);font-weight:600}
+.ev p{color:var(--mute);margin:0}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:opacity .2s,border-color .2s}
+.card.big{grid-column:1/-1;background:var(--forest);color:#eef3ea;border-color:var(--forest)}
+.card.big p,.card.big li{color:#c4d1c3}
+.card.big .tag{color:var(--olive)}
+.card.big .stack span{border-color:rgba(255,255,255,.2);color:#d8e1d4}
+.card.big .proof span{background:rgba(185,207,114,.16);color:var(--olive)}
+.card.big details{border-color:rgba(255,255,255,.15)}
+.card.dim{opacity:.33}
+.card.lit{border-color:var(--moss);box-shadow:0 0 0 3px rgba(76,122,61,.18)}
+.card[hidden]{display:none}
+.card .tag{font-size:13px;color:var(--moss);font-family:"IBM Plex Mono",monospace}
+.card p{color:var(--mute);margin:0}
+.proof{display:flex;flex-wrap:wrap;gap:8px}
+.proof span{font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--hi);color:var(--moss)}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-size:13px;padding:3px 9px;border-radius:7px;border:1px solid var(--line);color:var(--mute)}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:34px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:20px;opacity:.6}
+details[open] summary::after{content:"–"}
+details ul{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:15px}
+details li{margin-bottom:5px}
+.demoLink{background:none;border:0;padding:0;font-weight:600;color:var(--olive);text-align:left;font-size:15px}
+.also{margin-top:22px;color:var(--mute);font-size:15px}
+.also b{color:var(--ink)}
 
 /* experience */
-.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,64px)}
-.tl div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid var(--line)}
-.tl .when{color:var(--mute);font-size:15px}
-.tl p{color:var(--mute);margin:4px 0 0;font-size:16px}
-.edu div{padding:16px 0;border-top:1px solid var(--line)}
+.alt{background:var(--sand)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.tl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 20px;padding:18px 0;border-top:1px solid rgba(22,34,27,.15)}
+.tl .when{color:var(--mute);font-size:14px;font-family:"IBM Plex Mono",monospace}
+.tl p{color:var(--mute);margin:4px 0 0;font-size:15.5px}
+.edu div{padding:16px 0;border-top:1px solid rgba(22,34,27,.15)}
 .edu span{display:block;color:var(--mute);font-size:15px}
 .certs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.certs span{font-size:14.5px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
-.certs span i{font-style:normal;color:var(--mute)}
+.certs span{font-size:14px;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.6)}
+.certs span i{font-style:normal;color:var(--dim)}
 
 /* contact */
-.contact{background:#ff5b2e;color:#120a06}
-.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:end}
-.contact h2{font-size:clamp(38px,5.6vw,68px);color:#120a06}
-.contact p{color:rgba(18,10,6,.8);max-width:44ch;margin-top:16px}
-.cl a,.cl div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-top:1px solid rgba(18,10,6,.25);text-decoration:none;color:#120a06}
-.cl small{color:rgba(18,10,6,.7);font-size:15px}
+.contact{background:var(--forest);color:#eef3ea}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:end}
+.contact h2{font-size:clamp(40px,6vw,74px)}
+.contact p{color:#c4d1c3;max-width:44ch;margin-top:16px}
+.cl a,.cl div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-top:1px solid rgba(255,255,255,.16);text-decoration:none}
+.cl small{color:#b9c6b9;font-size:15px}
 .cl b{font-weight:600;overflow-wrap:anywhere}
-.cl a:hover b{text-decoration:underline;text-underline-offset:4px}
-.copy{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #120a06;background:transparent;color:#120a06;font-weight:600;margin-top:18px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mute);font-size:14px;padding:24px max(5vw,16px);border-top:1px solid var(--line)}
+.cl a:hover b{color:var(--olive)}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.cbtns button,.cbtns a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
+.cbtns .a{background:var(--olive);color:var(--forest);border:0}
+.cbtns .b{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#eef3ea}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:#9fae9f;font-size:14px;padding:22px max(5vw,16px);background:var(--forest);border-top:1px solid rgba(255,255,255,.08)}
 
-@media(max-width:940px){.hero,.skwrap,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.ev{position:static}}
-@media(max-width:600px){nav .scroll{display:none}.glance{grid-template-columns:minmax(0,1fr)}.nodes{grid-template-columns:repeat(3,minmax(0,1fr))}.tl div{grid-template-columns:minmax(0,1fr)}body{font-size:16px}}
+@media(max-width:940px){.hgrid,.demo,.skl,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}.ev{position:static}}
+@media(max-width:600px){nav .links{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.tl div{grid-template-columns:minmax(0,1fr)}body{font-size:16px}.ask{flex-direction:column}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Sections">
   <div class="wrap band" style="padding-block:0">
-    <a class="brand" href="#top">Ivin Shiji<span>.</span></a>
-    <div class="scroll"><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
-    <a class="hire" href="#contact">Hire me</a>
+    <a class="logo" href="#top">Ivin Shiji<span>.</span></a>
+    <div class="links"><a href="#demo">Live demo</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+    <a class="cta rz" href="Ivin_Shiji_Resume_no_phone.pdf" target="_blank" rel="noopener">Resume</a>
   </div>
 </nav>
 
-<header id="top" class="band">
+<header id="top" class="band hero">
   <div class="wrap">
-    <div class="hero">
+    <div class="hgrid">
       <div>
-        <div class="pill"><span class="dot"></span>Open to paid AI/ML internships · Remote or Bengaluru</div>
-        <h1>Ivin Shiji</h1>
-        <p class="role">AI/ML Engineer · <b>GenAI, RAG and multi-agent systems</b></p>
-        <p class="sub">I build LLM systems that grade their own retrieval and catch hallucinations before they answer. Final-year B.Tech AI &amp; ML at CHRIST University, Bengaluru, with two industry internships.</p>
+        <div class="open"><span class="dot"></span>Open to paid AI/ML internships · Remote or Bengaluru</div>
+        <h1>Ivin<br>Shiji</h1>
+        <p class="role">AI/ML engineer building RAG and agent systems that check their own answers.</p>
+      </div>
+      <div class="hire">
+        <small>What are you hiring for?</small>
+        <div class="seg" id="seg" role="group" aria-label="What are you hiring for"></div>
+        <p class="pitch" id="pitch" aria-live="polite"></p>
         <div class="btns">
-          <a class="btn p" href="#work">View projects</a>
-          <a class="btn rz" href="Ivin_Shiji_Resume_no_phone.pdf" target="_blank" rel="noopener">Download resume</a>
-          <a class="btn" href="mailto:ivin.shiji.ai@gmail.com">Email me</a>
+          <a class="btn p" href="#demo">Try the live demo</a>
+          <a class="btn rz" href="Ivin_Shiji_Resume_no_phone.pdf" target="_blank" rel="noopener">Resume</a>
           <a class="btn" href="https://github.com/ivinshiji">GitHub</a>
           <a class="btn" href="https://www.linkedin.com/in/ivin-shiji-9bb326304">LinkedIn</a>
         </div>
       </div>
-
-      <div class="sim" aria-label="Interactive walkthrough of the Autonomous Research OS pipeline">
-        <div class="top"><i></i><i></i><i></i><span class="mono">research-os · corrective RAG</span></div>
-        <div class="qs" id="qs" role="group" aria-label="Pick a question"></div>
-        <div class="nodes" id="nodes"></div>
-        <div class="log mono" id="log" aria-live="polite"></div>
-        <div class="simfoot">
-          <button class="run" id="run" type="button">Run pipeline</button>
-          <small>Illustrative walkthrough of the real pipeline.</small>
-        </div>
-      </div>
     </div>
-
-    <div class="glance">
-      <div><small>Looking for</small><b>AI/ML, GenAI or Data Science internship</b><span>Paid · remote or Bengaluru</span></div>
-      <div><small>Core strengths</small><b>RAG, LangGraph agents, LLM evaluation</b><span>Python, FastAPI, Streamlit</span></div>
-      <div><small>Experience</small><b>2 internships, SMEC Technologies</b><span>Cloud computing · Python development</span></div>
-      <div><small>Education</small><b>B.Tech AI &amp; ML, CHRIST University</b><span>Batch 2027 · CGPA 7.8/10</span></div>
+    <div class="facts">
+      <div><b>8</b><span>Projects shipped</span></div>
+      <div><b>2</b><span>Industry internships</span></div>
+      <div><b>9</b><span>Certifications</span></div>
+      <div><b>7.8</b><span>CGPA · B.Tech AI &amp; ML, 2027</span></div>
     </div>
   </div>
 </header>
 
-<section id="work" class="band alt">
+<section id="demo" class="band">
   <div class="wrap">
     <div class="head">
-      <div><span class="kick">Projects</span><h2>Shipped, tested and measured</h2><p>Open any card to see how it works.</p></div>
-      <div class="filters" id="fl" role="group" aria-label="Filter projects"></div>
+      <div><span class="lab">Live demo · runs in your browser</span><h2>Ask it something</h2><p>A small, working version of the retrieval core of my Autonomous Research OS. Two retrievers rank the passages, Reciprocal Rank Fusion merges them, a grader checks relevance and rewrites weak queries, and the answer cites its sources.</p></div>
+    </div>
+    <div class="demo">
+      <div class="panel">
+        <form class="ask" id="askf">
+          <input id="q" type="text" autocomplete="off" aria-label="Your question" placeholder="How does reciprocal rank fusion work?">
+          <button class="go" type="submit">Search</button>
+        </form>
+        <div class="tries" id="tries"></div>
+        <details class="src" id="srcbox">
+          <summary>Search your own text instead</summary>
+          <textarea id="own" aria-label="Paste text to search" placeholder="Paste a few paragraphs, such as notes or an article. It's split into passages and searched right here, nothing is sent anywhere."></textarea>
+          <div class="srow"><button type="button" id="useOwn">Use my text</button><button type="button" id="useDef">Back to the sample library</button><small id="corpusInfo"></small></div>
+        </details>
+        <p class="how">This demo uses BM25 and TF-IDF vectors, and builds the answer from the best sentences instead of calling an LLM. The full project uses FAISS, sentence embeddings and Groq.</p>
+      </div>
+      <div class="panel" aria-live="polite">
+        <div class="steps" id="steps"></div>
+        <div class="answer" id="ans"><small>answer</small><p>Ask a question or pick one of the examples.</p></div>
+        <div class="scroll"><table class="rank" id="rank"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lab">Skills</span><h2>Click a skill to see the proof</h2><p>The number on each skill is how many of my projects use it. Pick a role above and the matching skills light up.</p></div>
+      <div class="tabs" id="tabs" role="group" aria-label="Skill groups"></div>
+    </div>
+    <div class="skl">
+      <div class="sgrid" id="sgrid"></div>
+      <aside class="ev" id="ev" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="lab">Projects</span><h2>Shipped, tested and measured</h2><p>Open any card to see how it works.</p></div>
+      <div class="tabs" id="fl" role="group" aria-label="Filter projects"></div>
     </div>
     <div class="grid" id="grid"></div>
     <p class="also"><b>Also built:</b> spam detection, an Arduino health monitor and a Unity XR virtual concert.</p>
   </div>
 </section>
 
-<section id="skills" class="band">
-  <div class="wrap">
-    <div class="head"><div><span class="kick">Skills</span><h2>Click a skill to see the proof</h2><p>Every skill here maps to work I've done. Pick one and the matching projects light up.</p></div></div>
-    <div class="skwrap">
-      <div class="sk" id="sk"></div>
-      <div class="ev" id="ev" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
 <section id="experience" class="band alt">
   <div class="wrap two">
     <div>
-      <span class="kick">Experience</span>
-      <h2 style="margin-bottom:20px">Industry and leadership</h2>
+      <span class="lab">Experience</span>
+      <h2 style="margin-bottom:22px">Industry and leadership</h2>
       <div class="tl" id="tl"></div>
     </div>
     <div>
-      <span class="kick">Education</span>
-      <h2 style="margin-bottom:20px">Academics</h2>
+      <span class="lab">Education</span>
+      <h2 style="margin-bottom:22px">Academics</h2>
       <div class="edu">
         <div><b>CHRIST (Deemed to be University), Bengaluru</b><span>B.Tech AI &amp; Machine Learning · 2023 to 2027 · CGPA 7.8/10</span></div>
         <div><b>Higher Secondary, State Board</b><span>St Joseph's HSS, Kodenchery · 2023 · 89.92%</span></div>
@@ -252,8 +297,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:v
     <div>
       <h2>Hiring for an AI/ML intern?</h2>
       <p>I'm ready for GenAI, RAG, agents or classic ML work. Email is the quickest way to reach me.</p>
-      <button class="copy" id="cp" type="button">Copy email address</button>
-      <a class="copy rz" href="Ivin_Shiji_Resume_no_phone.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;margin-left:8px">Download resume (PDF)</a>
+      <div class="cbtns">
+        <button class="a" id="cp" type="button">Copy email address</button>
+        <a class="b rz" href="Ivin_Shiji_Resume_no_phone.pdf" target="_blank" rel="noopener">Download resume (PDF)</a>
+      </div>
     </div>
     <div class="cl">
       <a href="mailto:ivin.shiji.ai@gmail.com"><small>Email</small><b>ivin.shiji.ai@gmail.com</b></a>
@@ -264,162 +311,180 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:v
   </div>
 </section>
 
-<footer><span>© 2026 Ivin Shiji</span><span>Hand-built in HTML, CSS and JavaScript</span></footer>
+<footer><span>© 2026 Ivin Shiji</span><span class="mono">Hand-built in HTML, CSS and JavaScript</span></footer>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=i=>document.getElementById(i);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* pipeline walkthrough */
-const N=[['Router','picks a path'],['Retrieve','FAISS + BM25'],['Grade','relevance'],['Generate','answer'],['Check','hallucinations']];
-$('nodes').innerHTML=N.map((n,i)=>`<div class="node" id="n${i}"><b>${n[0]}</b>${n[1]}</div>`).join('');
-const RUNS=[
- {q:'How does RRF combine dense and sparse retrieval?',steps:[
-  [0,'k','route → local paper index'],
-  [1,'','FAISS (dense) + BM25 (sparse) run side by side'],
-  [1,'','fuse both rankings with Reciprocal Rank Fusion'],
-  [2,'g','chunks relevant → continue'],
-  [3,'','generate answer from the top chunks'],
-  [4,'g','every claim supported by context ✓'],
-  [-1,'g','done · grounded answer in one pass']]},
- {q:'What does the paper say about agent memory?',steps:[
-  [0,'k','route → local paper index'],
-  [1,'','hybrid retrieval: FAISS + BM25 → RRF'],
-  [2,'k','chunks off-topic → low confidence'],
-  [2,'','rewrite the query with sharper keywords'],
-  [1,'','retrieve again with the rewritten query'],
-  [2,'g','chunks relevant now → continue'],
-  [3,'','generate answer'],
-  [4,'g','every claim supported ✓'],
-  [-1,'g','done · self-corrected with one rewrite']]},
- {q:'Latest arXiv work on corrective RAG?',steps:[
-  [0,'k','route → local index first'],
-  [1,'','hybrid retrieval: FAISS + BM25 → RRF'],
-  [2,'k','local papers don\'t cover it'],
-  [1,'','fall back → arXiv API search'],
-  [2,'g','new sources relevant → continue'],
-  [3,'','generate answer with citations'],
-  [4,'k','one claim unsupported → flagged'],
-  [-1,'g','done · answer returned, weak claim flagged']]}
+/* ================= live mini-RAG ================= */
+const LIB=[
+ ['Reciprocal Rank Fusion','Reciprocal Rank Fusion merges several ranked lists into one. Each document scores 1 divided by (k plus its rank) in every list, usually with k set to 60, and the scores are added. Documents that rank well in more than one retriever rise to the top, without having to calibrate the retrievers\' raw scores against each other.'],
+ ['BM25 keyword search','BM25 is a sparse, keyword-based ranking function. It rewards documents that contain the query terms, weights rare terms more through inverse document frequency, saturates repeated terms, and normalises for document length. It is strong at exact matches such as names, codes and rare words.'],
+ ['Dense vector search','Dense retrieval turns queries and passages into embedding vectors and finds the nearest passages by cosine similarity, often with an index such as FAISS. It matches meaning even when the words differ, but can miss exact keywords, which is why it is often combined with BM25 in hybrid search.'],
+ ['Hybrid retrieval','Hybrid retrieval runs a keyword retriever and a vector retriever side by side and fuses their rankings, for example with Reciprocal Rank Fusion. It usually beats either retriever alone, because each one catches documents the other misses.'],
+ ['Chunking documents','Before retrieval, documents are split into chunks, often a few hundred tokens long with some overlap between neighbours. Chunks that are too large dilute relevance, and chunks that are too small lose context, so chunk size is one of the first things to tune in a RAG system.'],
+ ['Corrective RAG','Corrective RAG adds a check after retrieval. A grader scores whether the retrieved chunks are relevant to the question. If they are weak, the system rewrites the query or falls back to another source, such as web or arXiv search, before it generates an answer.'],
+ ['Query rewriting','Query rewriting reformulates a vague or poorly matching question into one that retrieves better, for example by adding key terms or synonyms. In corrective pipelines it runs when the relevance grader finds the first retrieval too weak.'],
+ ['Hallucination checks','A hallucination check grades the generated answer against the retrieved context and flags claims the sources do not support. Grounding every answer in cited passages makes the system\'s output easier to trust and to verify.'],
+ ['Evaluating RAG with RAGAS','RAGAS evaluates RAG pipelines with metrics such as faithfulness, answer relevancy, context precision and context recall. Faithfulness checks that the answer is supported by the context, and context recall checks whether retrieval found what the answer needed.'],
+ ['LangGraph agents','LangGraph builds agent workflows as graphs of nodes and edges with shared state. Conditional edges let a pipeline loop, for example from a relevance grader back to a query rewriter, which makes self-correcting RAG pipelines straightforward to express.'],
+ ['Re-ranking','A re-ranker takes the top results from a fast first-stage retriever and scores each query and passage pair more carefully, often with a cross-encoder model. It improves precision at the top of the list at the cost of extra compute.'],
+ ['Embeddings models','Sentence embedding models such as all-MiniLM-L6-v2 map text to fixed-size vectors where similar meanings sit close together. Small models like this run locally on a CPU, which keeps a RAG prototype cheap and private.']
 ];
-let cur=0,timer=null;
-$('qs').innerHTML=RUNS.map((r,i)=>`<button type="button" id="q${i}" aria-pressed="${i?'false':'true'}">${esc(r.q)}</button>`).join('');
-const logEl=$('log'),runB=$('run');
-const reset=hint=>{N.forEach((_,i)=>{$('n'+i).className='node'});logEl.innerHTML=`<div class="m">$ ask "${esc(RUNS[cur].q)}"</div>`+(hint?'<div class="m">Press Run pipeline to watch each step.</div>':'')};
-const line=s=>{const d=document.createElement('div');d.className=s[1];d.textContent=(s[0]>=0?'['+N[s[0]][0].toLowerCase()+'] ':'')+s[2];logEl.appendChild(d)};
-const mark=k=>{N.forEach((_,i)=>{const e=$('n'+i);if(e.classList.contains('on')){e.classList.remove('on');e.classList.add('done')}});if(k>=0){const e=$('n'+k);e.classList.remove('done');e.classList.add('on')}};
-const run=()=>{
-  clearTimeout(timer);reset(false);
-  const st=RUNS[cur].steps;runB.disabled=true;
-  if(reduce){st.forEach(line);N.forEach((_,i)=>{$('n'+i).className='node done'});runB.disabled=false;return}
-  let i=0;const tick=()=>{const s=st[i];mark(s[0]);line(s);i++;if(i<st.length)timer=setTimeout(tick,650);else{runB.disabled=false;runB.textContent='Run again'}};tick();
-};
-$('qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.id.slice(1);$('qs').querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===cur?'true':'false'));clearTimeout(timer);runB.disabled=false;runB.textContent='Run pipeline';reset(true)});
-runB.addEventListener('click',run);
-reset(true);
+const STOP=new Set('a an the of to in on for and or is are was were be been it its this that these those with as by at from how what why when which who does do did can could should would into than then them they their there here about over under use used using your you i me my we our so if not no but also such each one more most very much many some any via vs'.split(' '));
+const stem=w=>w.length>4?w.replace(/(ings|ing|ed|es|s)$/,''):w;
+const tok=t=>(t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w)&&w.length>1).map(stem);
+const SYN={combine:['fusion','merge'],merge:['fusion'],mix:['fusion','hybrid'],fake:['hallucination','unsupported'],making:['hallucination','unsupported'],invent:['hallucination','unsupported'],wrong:['hallucination','unsupported'],made:['hallucination'],lie:['hallucination'],search:['retrieval'],find:['retrieval'],keyword:['bm25'],vector:['dense','embedding'],meaning:['dense','embedding'],test:['evaluat','metric'],measure:['evaluat','metric'],score:['metric','grader'],split:['chunk'],size:['chunk'],graph:['langgraph'],agent:['langgraph'],fix:['corrective','rewrit'],weak:['corrective','grader'],bad:['corrective','grader'],rerank:['re','rank'],sort:['rank']};
+let docs=[],df={},N=0,avgdl=0,custom=false;
+function build(list){
+  docs=list.map((d,i)=>({id:i,t:d[0],x:d[1],tk:tok(d[0]+' '+d[1]),sents:d[1].match(/[^.!?]+[.!?]+/g)||[d[1]]}));
+  N=docs.length;df={};docs.forEach(d=>new Set(d.tk).forEach(w=>df[w]=(df[w]||0)+1));
+  avgdl=docs.reduce((a,d)=>a+d.tk.length,0)/Math.max(1,N);
+  docs.forEach(d=>{const tf={};d.tk.forEach(w=>tf[w]=(tf[w]||0)+1);d.tf=tf;d.vec={};let n=0;for(const w in tf){const v=tf[w]*idf(w);d.vec[w]=v;n+=v*v}d.norm=Math.sqrt(n)||1});
+  $('corpusInfo').textContent=custom?`Searching your text: ${N} passage${N>1?'s':''}.`:`Searching the sample library: ${N} passages on retrieval and RAG.`;
+}
+const idf=w=>Math.log(1+(N-(df[w]||0)+.5)/((df[w]||0)+.5));
+function bm25(q){const k1=1.5,b=.75;return docs.map(d=>{let s=0;q.forEach(w=>{const f=d.tf[w]||0;if(f)s+=idf(w)*f*(k1+1)/(f+k1*(1-b+b*d.tk.length/avgdl))});return s})}
+function cosine(q){const qv={};let n=0;q.forEach(w=>qv[w]=(qv[w]||0)+idf(w));for(const w in qv)n+=qv[w]*qv[w];n=Math.sqrt(n)||1;
+  return docs.map(d=>{let s=0;for(const w in qv)if(d.vec[w])s+=qv[w]*d.vec[w];return s/(n*d.norm)})}
+const order=sc=>sc.map((s,i)=>[s,i]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+function retrieve(q){
+  const s1=bm25(q),s2=cosine(q),r1=order(s1),r2=order(s2),rrf={};
+  r1.forEach((d,i)=>rrf[d]=(rrf[d]||0)+1/(60+i+1));r2.forEach((d,i)=>rrf[d]=(rrf[d]||0)+1/(60+i+1));
+  const fused=Object.keys(rrf).map(Number).sort((a,b)=>rrf[b]-rrf[a]);
+  return {s1,s2,r1,r2,rrf,fused};
+}
+const coverage=(q,d)=>q.length?new Set(q.filter(w=>d.tf[w])).size/new Set(q).size:0;
+function rewrite(q){const extra=[];q.forEach(w=>{for(const k in SYN)if(w===stem(k))SYN[k].forEach(s=>extra.push(stem(s)))});return [...q,...extra]}
+function answerFrom(q,ids){
+  const pick=(id,n)=>{const d=docs[id];return d.sents.map((s,i)=>{const t=tok(s);return [t.filter(w=>q.includes(w)).length/Math.sqrt(t.length+1),i,s]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,n).sort((a,b)=>a[1]-b[1])};
+  const fix=(x,id)=>{let t=x[2].trim();if(!custom&&x[1]>0)t=t.replace(/^(It|This) /,docs[id].t+' ');return t};
+  const first=pick(ids[0],2),out=first.map(x=>[fix(x,ids[0]),1]);const best=Math.max(0,...first.map(x=>x[0]));
+  if(out.length<2&&ids[1]!==undefined)pick(ids[1],1).filter(x=>x[0]>=best*.6).forEach(x=>out.push([fix(x,ids[1]),2]));
+  return out}
+function setSteps(list){$('steps').innerHTML=list.map(s=>`<span class="${s[1]}">${esc(s[0])}</span>`).join('')}
+function run(text){
+  const raw=tok(text);
+  if(!raw.length){setSteps([['type a question','warn']]);return}
+  const steps=[['route → '+(custom?'your text':'sample library'),'on']];
+  let q=raw,R=retrieve(q),top=R.fused[0],cov=top!==undefined?coverage(q,docs[top]):0,rewritten=false;
+  steps.push([`BM25: ${R.r1.length} hits`,'on'],[`vectors: ${R.r2.length} hits`,'on'],['fused with RRF','on']);
+  const q2=rewrite(raw),extra=q2.slice(raw.length);
+  if(cov<.7&&extra.length){
+    steps.push([`grader: ${cov>=.3?'partial':'weak'} match (${Math.round(cov*100)}% of terms)`,'warn'],['query rewritten','on']);
+    q=q2;rewritten=true;R=retrieve(q);top=R.fused[0];
+    cov=top!==undefined?Math.max(coverage(raw,docs[top]),coverage(extra,docs[top])):0;
+    steps.push([`grader: ${cov>=.3?'relevant now':'still weak'}`,cov>=.3?'on':'warn']);
+  }else steps.push([`grader: ${cov>=.3?'relevant':'weak match'} (${Math.round(cov*100)}% of terms)`,cov>=.3?'on':'warn']);
+  const ok=top!==undefined&&cov>=.3;
+  const A=ok?answerFrom(q,R.fused):[];
+  if(ok&&A.length){steps.push(['answer grounded in sources ✓','on']);
+    $('ans').className='answer';$('ans').innerHTML=`<small>answer${rewritten?' · after one query rewrite':''}</small><p>${A.map(a=>`${esc(a[0])}<sup>[${a[1]}]</sup>`).join(' ')}</p>`}
+  else{steps.push(['no confident answer','warn']);
+    $('ans').className='answer none';$('ans').innerHTML=`<small>no confident answer</small><p>None of the passages covers this well enough. The full system would fall back to web or arXiv search here instead of guessing.</p>`}
+  setSteps(steps);
+  const rows=R.fused.slice(0,5).map((id,i)=>{const d=docs[id];const b=R.r1.indexOf(id),v=R.r2.indexOf(id);
+    return `<tr class="${i<2&&ok?'top':''}"><td class="n">${ok&&i<2?`[${i+1}]`:i+1}</td><td><span class="t">${esc(d.t)}</span><span class="x">${esc(d.x.slice(0,110))}…</span></td><td class="n">${b<0?'–':'#'+(b+1)}</td><td class="n">${v<0?'–':'#'+(v+1)}</td><td class="n">${R.rrf[id].toFixed(4)}</td></tr>`}).join('');
+  $('rank').innerHTML=rows?`<thead><tr><th>Fused</th><th>Passage</th><th>BM25</th><th>Vector</th><th>RRF score</th></tr></thead><tbody>${rows}</tbody>`:'';
+}
+const TRY=['How does reciprocal rank fusion work?','Why combine keyword and vector search?','How do you stop answers being made up?','How do you measure a RAG system?','What size should chunks be?','Who won the 2022 World Cup?'];
+$('tries').innerHTML=TRY.map((t,i)=>`<button type="button" id="t${i}">${esc(t)}</button>`).join('');
+$('tries').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=TRY[+b.id.slice(1)];$('q').value=t;run(t)});
+$('askf').addEventListener('submit',e=>{e.preventDefault();run($('q').value)});
+$('useOwn').addEventListener('click',()=>{const t=$('own').value.trim();if(t.length<40){$('corpusInfo').textContent='Paste a little more text first.';return}
+  const sents=t.replace(/\s+/g,' ').match(/[^.!?]+[.!?]*/g)||[t];const list=[];for(let i=0;i<sents.length;i+=3){const x=sents.slice(i,i+3).join(' ').trim();if(x)list.push(['Passage '+(list.length+1),x])}
+  custom=true;build(list);$('rank').innerHTML='';setSteps([]);$('ans').className='answer';$('ans').innerHTML='<small>answer</small><p>Now ask a question about your text.</p>';$('q').focus()});
+$('useDef').addEventListener('click',()=>{custom=false;build(LIB);$('rank').innerHTML='';setSteps([]);$('ans').className='answer';$('ans').innerHTML='<small>answer</small><p>Ask a question or pick one of the examples.</p>'});
+build(LIB);
 
-/* projects */
+/* ================= portfolio data ================= */
 const P=[
- {id:'ros',big:1,t:'Autonomous Research OS',k:'Multi-agent corrective RAG · Aug 2026',cat:['rag','agents'],
-  d:'A research assistant for academic papers that notices weak retrieval, fixes it, and checks every answer against its sources.',
+ {id:'ros',big:1,t:'Autonomous Research OS',k:'multi-agent corrective RAG · Aug 2026',cat:['rag','agents'],
+  d:'A research assistant for academic papers that notices weak retrieval, fixes it, and checks every answer against its sources. The live demo above is a small version of its retrieval core.',
   proof:['Hybrid FAISS + BM25 with hand-written RRF','RAGAS benchmark vs naive RAG'],
   how:['LangGraph pipeline: router, retriever, relevance grader, query rewriter, hallucination grader','Structured Pydantic outputs score each retrieved chunk; low confidence triggers a query rewrite or an arXiv API fallback','Every generated answer is graded against the retrieved context before it is returned','Streamlit UI shows the route taken, retrieval confidence and hallucination grade per answer','Evaluated on faithfulness, answer relevancy, context precision and context recall'],
   s:['LangGraph','LangChain','FAISS','BM25','Groq','Sentence-Transformers','Pydantic','Streamlit','RAGAS']},
- {id:'code',t:'Adaptive Multi-Agent Coding Assistant',k:'Agents · local LLMs',cat:['agents'],
-  d:'Agents that plan, write, test, debug, review and security-check code, running on local models.',
-  proof:['42/42 tests passing'],
-  how:['Separate agents for planning, code generation, testing, debugging, review and security analysis','Local LLMs through Ollama for generation and error fixing','Iterative test, debug and retest loop with Pytest','Streamlit interface to run tasks and monitor agent performance'],
-  s:['Ollama','LangChain','Pytest','Streamlit']},
- {id:'hw',t:'HealthWise AI',k:'Full-stack ML',cat:['full','ml'],
-  d:'A wellness recommender with a trained model behind a web app and downloadable PDF reports.',
-  proof:['27 unit tests'],
-  how:['FastAPI backend serving a RandomForest model','React + Vite frontend','PDF reports generated with ReportLab'],
-  s:['FastAPI','React','scikit-learn','ReportLab']},
- {id:'rec',t:'AI Receptionist Agent',k:'Voice AI · internship project',cat:['agents','full'],
-  d:'A voice receptionist agent that takes calls and handles requests.',
-  proof:['Voice agent'],
-  how:['Google Gemini for the conversation','VAPI for voice calls','FastAPI service behind the agent'],
-  s:['Gemini','VAPI','FastAPI']},
- {id:'pdf',t:'PDF Chat Assistant',k:'RAG',cat:['rag'],
-  d:'Upload PDFs and chat with them, with answers grounded in the documents and cited.',
-  proof:['Source citations'],
-  how:['Document chunking and vector embeddings','FAISS similarity search for context retrieval','Gemini generates context-grounded answers with citations'],
-  s:['LangChain','FAISS','Gemini']},
- {id:'mcq',t:'MCQ Generator',k:'LLM app',cat:['rag'],
-  d:'Turns any topic or text into multiple-choice questions with answers and explanations.',
-  proof:['Reliable JSON output'],
-  how:['Structured prompts that return parseable JSON: 4 options and an explanation per question','Interactive quiz with adjustable difficulty','Exportable results'],
-  s:['Gemini','Streamlit','Prompt engineering']},
- {id:'lstm',t:'Stock Price Prediction',k:'Deep learning · 2025',cat:['ml'],
-  d:'An LSTM model trained on 2006–2024 market data to forecast closing prices and classify trends.',
-  proof:['MSE and RMSE evaluation'],
-  how:['Historical stock data from 2006 to 2024','LSTM network in TensorFlow and Keras','Evaluated with MSE and RMSE'],
-  s:['TensorFlow','Keras','LSTM']},
- {id:'crop',t:'Crop Yield Prediction',k:'Classic ML',cat:['ml'],
-  d:'Compared four models for crop yield prediction and tuned them with feature selection.',
-  proof:['4 models compared'],
-  how:['XGBoost, SVM, Random Forest and Decision Tree models','Feature selection to find the best-performing approach'],
-  s:['XGBoost','scikit-learn','SVM']}
+ {id:'code',t:'Adaptive Multi-Agent Coding Assistant',k:'agents · local LLMs',cat:['agents'],
+  d:'Agents that plan, write, test, debug, review and security-check code, running on local models.',proof:['42/42 tests passing'],
+  how:['Separate agents for planning, code generation, testing, debugging, review and security analysis','Local LLMs through Ollama for generation and error fixing','Iterative test, debug and retest loop with Pytest','Streamlit interface to run tasks and monitor agent performance'],s:['Ollama','LangChain','Pytest','Streamlit']},
+ {id:'hw',t:'HealthWise AI',k:'full-stack ML',cat:['full','ml'],d:'A wellness recommender with a trained model behind a web app and downloadable PDF reports.',proof:['27 unit tests'],
+  how:['FastAPI backend serving a RandomForest model','React + Vite frontend','PDF reports generated with ReportLab'],s:['FastAPI','React','scikit-learn','ReportLab']},
+ {id:'rec',t:'AI Receptionist Agent',k:'voice AI · internship project',cat:['agents','full'],d:'A voice receptionist agent that takes calls and handles requests.',proof:['Voice agent'],
+  how:['Google Gemini for the conversation','VAPI for voice calls','FastAPI service behind the agent'],s:['Gemini','VAPI','FastAPI']},
+ {id:'pdf',t:'PDF Chat Assistant',k:'RAG',cat:['rag'],d:'Upload PDFs and chat with them, with answers grounded in the documents and cited.',proof:['Source citations'],
+  how:['Document chunking and vector embeddings','FAISS similarity search for context retrieval','Gemini generates context-grounded answers with citations'],s:['LangChain','FAISS','Gemini']},
+ {id:'mcq',t:'MCQ Generator',k:'LLM app',cat:['rag'],d:'Turns any topic or text into multiple-choice questions with answers and explanations.',proof:['Reliable JSON output'],
+  how:['Structured prompts that return parseable JSON: 4 options and an explanation per question','Interactive quiz with adjustable difficulty','Exportable results'],s:['Gemini','Streamlit','Prompt engineering']},
+ {id:'lstm',t:'Stock Price Prediction',k:'deep learning · 2025',cat:['ml'],d:'An LSTM model trained on 2006–2024 market data to forecast closing prices and classify trends.',proof:['MSE and RMSE evaluation'],
+  how:['Historical stock data from 2006 to 2024','LSTM network in TensorFlow and Keras','Evaluated with MSE and RMSE'],s:['TensorFlow','Keras','LSTM']},
+ {id:'crop',t:'Crop Yield Prediction',k:'classic ML',cat:['ml'],d:'Compared four models for crop yield prediction and tuned them with feature selection.',proof:['4 models compared'],
+  how:['XGBoost, SVM, Random Forest and Decision Tree models','Feature selection to find the best-performing approach'],s:['XGBoost','scikit-learn','SVM']}
 ];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const SK=[
+ ['RAG','genai',['ros','pdf']],['LangGraph','genai',['ros']],['LangChain','genai',['ros','code','pdf']],['FAISS','genai',['ros','pdf']],['BM25','genai',['ros']],['Ollama','genai',['code']],['Gemini API','genai',['rec','pdf','mcq']],['Groq','genai',['ros']],['Prompt engineering','genai',['mcq','ros']],['RAGAS','genai',['ros']],
+ ['scikit-learn','ml',['hw','crop']],['XGBoost','ml',['crop']],['Random Forest','ml',['hw','crop']],['LSTM','ml',['lstm']],['TensorFlow / Keras','ml',['lstm']],
+ ['Python','eng',['ros','code','hw','rec','pdf','mcq','lstm','crop']],['FastAPI','eng',['hw','rec']],['React','eng',['hw']],['Streamlit','eng',['ros','code','mcq']],['Pytest','eng',['code']],['SQL','eng',[]],
+ ['AWS Bedrock','cloud',[]],['Azure','cloud',[]]
+];
+const proofText={'SQL':'On my resume and used in coursework.','AWS Bedrock':'Certified: Building GenAI Models with Amazon Bedrock, and Deploying GenAI Services on AWS (Infosys Springboard). Plus a Cloud Computing internship at SMEC Technologies.','Azure':'Certified: Introduction to Generative AI on Azure (Infosys Springboard).'};
+const GROUP={genai:'Generative AI',ml:'Machine learning',eng:'Engineering',cloud:'Cloud'};
+const ROLES=[
+ {id:'genai',l:'GenAI / LLM',p:'I build RAG pipelines and LangGraph agents that grade their own retrieval and catch hallucinations before they answer.',skills:['RAG','LangGraph','LangChain','FAISS','BM25','Ollama','Gemini API','Groq','Prompt engineering','RAGAS','Python'],proj:['ros','code','rec','pdf','mcq']},
+ {id:'ml',l:'Machine learning',p:'I train, compare and evaluate models on real datasets, from LSTM forecasting to tuned tree ensembles.',skills:['scikit-learn','XGBoost','Random Forest','LSTM','TensorFlow / Keras','Python','RAGAS'],proj:['lstm','crop','hw','ros']},
+ {id:'full',l:'Full-stack / backend',p:'I put models behind real APIs and interfaces with FastAPI, React and Streamlit, and back them with tests.',skills:['FastAPI','React','Streamlit','Pytest','Python','SQL'],proj:['hw','rec','code']}
+];
+let role=null,skillSel=null,group='all',filt='all';
+const pitchIdle='Pick one, and the skills and projects on this page light up to match.';
+$('seg').innerHTML=ROLES.map(r=>`<button type="button" id="r-${r.id}" aria-pressed="false">${esc(r.l)}</button>`).join('');
+$('pitch').textContent=pitchIdle;
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.id.slice(2);role=role===id?null:id;skillSel=null;
+  $('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.id==='r-'+role?'true':'false'));
+  $('pitch').textContent=role?ROLES.find(r=>r.id===role).p:pitchIdle;paint()});
+$('tabs').innerHTML=[['all','All'],...Object.entries(GROUP)].map((g,i)=>`<button type="button" id="g-${g[0]}" aria-pressed="${i?'false':'true'}">${esc(g[1])}</button>`).join('');
+$('sgrid').innerHTML=SK.map((s,i)=>`<button type="button" class="sk" id="k${i}" aria-pressed="false">${esc(s[0])}<i>${s[2].length||'cert'}</i></button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;group=b.id.slice(2);$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));paint()});
+$('sgrid').addEventListener('click',e=>{const b=e.target.closest('.sk');if(!b)return;const i=+b.id.slice(1);skillSel=skillSel===i?null:i;paint()});
 const F=[['all','All'],['rag','GenAI & RAG'],['agents','Agents'],['full','Full-stack'],['ml','Machine learning']];
-$('fl').innerHTML=F.map((f,i)=>`<button type="button" id="f-${f[0]}" aria-pressed="${i?'false':'true'}">${f[1]}</button>`).join('');
+$('fl').innerHTML=F.map((f,i)=>`<button type="button" id="f-${f[0]}" aria-pressed="${i?'false':'true'}">${esc(f[1])}</button>`).join('');
 $('grid').innerHTML=P.map(p=>`<article class="card${p.big?' big':''}" id="c-${p.id}">
  <div class="tag">${esc(p.k)}</div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
  <div class="proof">${p.proof.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
  <div class="stack">${p.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+ ${p.big?'<a class="demoLink" href="#demo">Try the live demo ↑</a>':''}
  <details><summary>How it works</summary><ul>${p.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
- ${p.code?`<div class="status"><a href="${esc(p.code)}">View code on GitHub →</a></div>`:''}
 </article>`).join('');
+$('fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.id.slice(2);$('fl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));paint()});
+const evIdle=()=>{const R=role&&ROLES.find(r=>r.id===role);return R
+  ?`<small>${esc(R.l)}</small><h3>Best match</h3><ul>${R.proj.map(id=>`<li><b>${esc(byId[id].t)}</b>: ${esc(byId[id].d.split('. ')[0])}.</li>`).join('')}</ul>`
+  :`<small>proof</small><h3>Pick a skill</h3><p>Click any skill and you'll see the projects where I used it. Their cards light up below.</p>`};
+function paint(){
+  const R=role?ROLES.find(r=>r.id===role):null,S=skillSel!==null?SK[skillSel]:null;
+  SK.forEach((s,i)=>{const el=$('k'+i);el.hidden=!(group==='all'||s[1]===group);el.setAttribute('aria-pressed',i===skillSel?'true':'false');
+    const lit=R&&R.skills.includes(s[0]);el.classList.toggle('lit',!!lit&&!S);el.classList.toggle('dim',!!R&&!lit&&!S)});
+  const hot=S?S[2]:R?R.proj:null;
+  P.forEach(p=>{const c=$('c-'+p.id);c.hidden=!(filt==='all'||p.cat.includes(filt));const on=hot&&hot.includes(p.id);c.classList.toggle('lit',!!on);c.classList.toggle('dim',!!hot&&hot.length>0&&!on)});
+  if(S){const n=S[2].length;$('ev').innerHTML=`<small>${esc(GROUP[S[1]])} · ${n?`used in ${n} project${n>1?'s':''}`:'certified'}</small><h3>${esc(S[0])}</h3>`+
+    (n?`<ul>${S[2].map(id=>`<li><b>${esc(byId[id].t)}</b>: ${esc(byId[id].d.split('. ')[0])}.</li>`).join('')}</ul>`:`<p>${esc(proofText[S[0]]||'')}</p>`)}
+  else $('ev').innerHTML=evIdle();
+}
+paint();
 
-/* skills with proof */
-const SK=[
- ['Generative AI',[['RAG',['ros','pdf']],['LangGraph',['ros']],['LangChain',['ros','code','pdf']],['FAISS',['ros','pdf']],['BM25',['ros']],['Ollama',['code']],['Gemini API',['rec','pdf','mcq']],['Groq',['ros']],['Prompt engineering',['mcq','ros']],['RAGAS',['ros']]]],
- ['Machine learning',[['scikit-learn',['hw','crop']],['XGBoost',['crop']],['Random Forest',['hw','crop']],['LSTM',['lstm']],['TensorFlow / Keras',['lstm']]]],
- ['Engineering',[['Python',['ros','code','hw','rec','pdf','mcq','lstm','crop']],['FastAPI',['hw','rec']],['React',['hw']],['Streamlit',['ros','code','mcq']],['Pytest',['code']],['SQL',[]]]],
- ['Cloud',[['AWS Bedrock',[]],['Azure',[]]]]
-];
-const proofText={'SQL':'On my resume and used in coursework.','AWS Bedrock':'Certified: Building GenAI Models with Amazon Bedrock, and Deploying GenAI Services on AWS (Infosys Springboard). Plus a Cloud Computing internship at SMEC Technologies.','Azure':'Certified: Introduction to Generative AI on Azure (Infosys Springboard).'};
-const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-let sid=0;const flat=[];
-$('sk').innerHTML=SK.map(g=>`<h3>${esc(g[0])}</h3><div>${g[1].map(s=>{flat.push(s);return `<button type="button" id="s${sid++}" aria-pressed="false">${esc(s[0])}</button>`}).join('')}</div>`).join('');
-const evIdle=`<small>Proof panel</small><h3>Pick a skill</h3><p style="color:var(--mute);margin:0">Click any skill. You'll see where I've used it, and the matching project cards light up.</p>`;
-const clearSkill=()=>{$('sk').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));P.forEach(p=>$('c-'+p.id).classList.remove('dim','hit'));$('ev').innerHTML=evIdle};
-$('ev').innerHTML=evIdle;
-$('fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.id.slice(2);
-  $('fl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
-  P.forEach(p=>{$('c-'+p.id).hidden=!(f==='all'||p.cat.includes(f))});clearSkill()});
-$('sk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.getAttribute('aria-pressed')==='true'){clearSkill();return}
-  const s=flat[+b.id.slice(1)],n=s[1].length;
-  $('sk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
-  $('fl').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.id==='f-all'?'true':'false'));
-  P.forEach(p=>{const c=$('c-'+p.id);c.hidden=false;const on=s[1].includes(p.id);c.classList.toggle('hit',on);c.classList.toggle('dim',n>0&&!on)});
-  $('ev').innerHTML=`<small>${n?`Used in ${n} project${n>1?'s':''}`:'Proof'}</small><h3>${esc(s[0])}</h3>`+
-   (n?`<ul>${s[1].map(id=>`<li><b>${esc(byId[id].t)}</b>: ${esc(byId[id].d)}</li>`).join('')}</ul><p style="margin:12px 0 0"><a href="#work" style="color:var(--acc);font-weight:600;text-decoration:none">See them highlighted ↑</a></p>`
-     :`<p style="color:var(--mute);margin:0">${esc(proofText[s[0]]||'')}</p>`);
-});
-
-/* experience & certs */
 const T=[['Apr–May 2026','Cloud Computing Intern · SMEC Technologies, Infopark Kochi','Hands-on cloud concepts and practical implementation, delivering assigned tasks on project timelines.'],['Apr–May 2025','Python Development Intern · SMEC Technologies, Infopark Kochi','Applied Python to real development tasks; positive evaluation for consistent task completion.'],['At CHRIST','Project leader · AI, ML and Arduino academic projects','Volunteer with CSA and the AI Club; service learning with Vibhinna India Foundation.'],['Hackathon','CRYPTIC 2.0 · Atria Institute of Technology','24-hour hackathon focused on practical problem-solving.']];
 $('tl').innerHTML=T.map(x=>`<div><span class="when">${esc(x[0])}</span><div><b>${esc(x[1])}</b><p>${esc(x[2])}</p></div></div>`).join('');
 const C=[['GenAI with Amazon Bedrock','Infosys'],['Deploying GenAI on AWS','Infosys'],['Generative AI on Azure','Infosys'],['OpenAI GPT for Developers','Infosys'],['Prompt Engineering','Infosys'],['AI-First Software Engineering','Infosys'],['Applied Industrial IoT','L&T EduTech'],['Cybersecurity Essentials','Cisco'],['C Programming','Udemy']];
 $('ce').innerHTML=C.map(c=>`<span>${esc(c[0])} <i>· ${esc(c[1])}</i></span>`).join('');
 
-/* resume download: save through the downloads capability; otherwise the link opens the PDF */
+/* resume download inside the Claude preview; on the real site the link opens the PDF */
 let dl=null;
 if(window.claude&&claude.use){claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}
 document.querySelectorAll('a.rz').forEach(a=>a.addEventListener('click',async e=>{
-  if(!dl)return;
-  e.preventDefault();const t=a.textContent;
-  try{const r=await fetch('Ivin_Shiji_Resume_no_phone.pdf');if(!r.ok)throw 0;const blob=await r.blob();
-    await dl.save({filename:'Ivin_Shiji_Resume_no_phone.pdf',data:blob});a.textContent='Saved'}
+  if(!dl)return;e.preventDefault();const t=a.textContent;
+  try{const r=await fetch('Ivin_Shiji_Resume_no_phone.pdf');if(!r.ok)throw 0;const blob=await r.blob();await dl.save({filename:'Ivin_Shiji_Resume_no_phone.pdf',data:blob});a.textContent='Saved'}
   catch(err){if(err&&err.code==='declined'){a.textContent=t;return}window.open(a.href,'_blank','noopener')}
-  setTimeout(()=>{a.textContent=t},2500);
-}));
-
-/* copy email */
+  setTimeout(()=>{a.textContent=t},2500)}));
 $('cp').addEventListener('click',async()=>{const b=$('cp');try{await navigator.clipboard.writeText('ivin.shiji.ai@gmail.com');b.textContent='Copied'}catch(e){b.textContent='ivin.shiji.ai@gmail.com'}setTimeout(()=>{b.textContent='Copy email address'},2500)});
 }
 </script>

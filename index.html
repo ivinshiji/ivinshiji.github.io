@@ -444,7 +444,7 @@ $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   $('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.id==='r-'+role?'true':'false'));
   $('pitch').textContent=role?ROLES.find(r=>r.id===role).p:pitchIdle;paint()});
 $('tabs').innerHTML=[['all','All'],...Object.entries(GROUP)].map((g,i)=>`<button type="button" id="g-${g[0]}" aria-pressed="${i?'false':'true'}">${esc(g[1])}</button>`).join('');
-$('sgrid').innerHTML=SK.map((s,i)=>`<button type="button" class="sk" id="k${i}" aria-pressed="false">${esc(s[0])}<i>${s[2].length||'cert'}</i></button>`).join('');
+$('sgrid').innerHTML=SK.map((s,i)=>`<button type="button" class="sk" id="k${i}" aria-pressed="false">${esc(s[0])}<i>${s[2].length||(s[1]==='cloud'?'cert':'–')}</i></button>`).join('');
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;group=b.id.slice(2);$('tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));paint()});
 $('sgrid').addEventListener('click',e=>{const b=e.target.closest('.sk');if(!b)return;const i=+b.id.slice(1);skillSel=skillSel===i?null:i;paint()});
 const F=[['all','All'],['rag','GenAI & RAG'],['agents','Agents'],['full','Full-stack'],['ml','Machine learning']];
@@ -466,7 +466,7 @@ function paint(){
     const lit=R&&R.skills.includes(s[0]);el.classList.toggle('lit',!!lit&&!S);el.classList.toggle('dim',!!R&&!lit&&!S)});
   const hot=S?S[2]:R?R.proj:null;
   P.forEach(p=>{const c=$('c-'+p.id);c.hidden=!(filt==='all'||p.cat.includes(filt));const on=hot&&hot.includes(p.id);c.classList.toggle('lit',!!on);c.classList.toggle('dim',!!hot&&hot.length>0&&!on)});
-  if(S){const n=S[2].length;$('ev').innerHTML=`<small>${esc(GROUP[S[1]])} · ${n?`used in ${n} project${n>1?'s':''}`:'certified'}</small><h3>${esc(S[0])}</h3>`+
+  if(S){const n=S[2].length;$('ev').innerHTML=`<small>${esc(GROUP[S[1]])} · ${n?`used in ${n} project${n>1?'s':''}`:(S[1]==='cloud'?'certified':'coursework')}</small><h3>${esc(S[0])}</h3>`+
     (n?`<ul>${S[2].map(id=>`<li><b>${esc(byId[id].t)}</b>: ${esc(byId[id].d.split('. ')[0])}.</li>`).join('')}</ul>`:`<p>${esc(proofText[S[0]]||'')}</p>`)}
   else $('ev').innerHTML=evIdle();
 }
